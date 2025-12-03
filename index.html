@@ -1,80 +1,88 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar">
 <head>
 <meta charset="UTF-8">
-<title>منظمة الكيان</title>
+<title>منظمة الكيان | تقديم رسمي</title>
 <style>
     body {
-        margin: 0;
-        padding: 0;
         background: #000;
         color: #fff;
         font-family: Tahoma;
         text-align: center;
     }
-    header {
-        padding: 30px;
-        background: #111;
-        font-size: 35px;
-        font-weight: bold;
-        border-bottom: 2px solid #444;
-    }
-    .section {
-        padding: 40px 20px;
-    }
-    .box {
-        background: #111;
-        margin: 20px auto;
-        padding: 20px;
-        width: 85%;
-        border-radius: 10px;
-        border: 1px solid #333;
-        font-size: 20px;
-    }
-    footer {
+    .container {
+        width: 370px;
+        margin: auto;
         margin-top: 40px;
         padding: 20px;
-        font-size: 18px;
         background: #111;
-        border-top: 2px solid #444;
+        border-radius: 10px;
+    }
+    input, textarea {
+        width: 90%;
+        padding: 8px;
+        margin-bottom: 12px;
+        border: none;
+        border-radius: 5px;
+    }
+    button {
+        width: 94%;
+        padding: 10px;
+        background: #333;
+        color: white;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    button:hover {
+        background: #555;
+    }
+    .rights {
+        margin-top: 15px;
+        font-size: 13px;
+        opacity: .7;
     }
 </style>
 </head>
+
 <body>
 
-<header>⚫ منظمة الكيان – AlKayan</header>
+<div class="container">
+    <h1>منظمة الكيان</h1>
+    <h3>نموذج التقديم الرسمي</h3>
 
-<div class="section">
-    <div class="box">
-        نحن منظمة رول بلاي تعمل باحتراف في جميع المجالات داخل السيرفرات.
-        هدفنا السيطرة – النظام – القوة السوداء.
-    </div>
+    <form id="applyForm">
+        <label>اسمك داخل اللعبة:</label>
+        <input type="text" id="name" required>
 
-    <div class="box">
-        <h2>شعار المنظمة</h2>
-        <p>⚫ اللون الرسمي: الأسود</p>
-    </div>
+        <label>عمرك:</label>
+        <input type="number" id="age" required>
 
-    <div class="box">
-        <h2>نموذج الانضمام</h2>
-        <form>
-            <label>اسمك في اللعبة:</label><br>
-            <input type="text" style="width:80%; padding:10px;"><br><br>
+        <label>سبب رغبتك بالانضمام:</label>
+        <textarea id="reason" required></textarea>
 
-            <label>عمرك:</label><br>
-            <input type="text" style="width:80%; padding:10px;"><br><br>
+        <label>Discord ID:</label>
+        <input type="text" id="discord" required>
 
-            <label>ليش تبي تنضم للكيان؟</label><br>
-            <textarea style="width:80%; height:100px; padding:10px;"></textarea><br><br>
+        <button type="submit">إرسال التقديم</button>
+    </form>
 
-            <button style="padding:10px 25px; font-size:18px;">إرسال</button>
-        </form>
-    </div>
+    <p class="rights">جميع الحقوق محفوظة © المحقق علي – منظمة الكيان</p>
 </div>
 
-<footer>
-    جميع الحقوق محفوظة © للمحقق علي  
-</footer>
+<script>
+// ضع رابط الويبهوك هنا
+const WEBHOOK_URL = "https://discord.com/api/webhooks/1445780831615451260/XCjiPak93wXASQaEqZEheMt39Uo_SDqPflYm6gyDOSdw8EAXPMxA1sp5xr7yrMR06AXQ";
 
-</body>
-</html>
+document.getElementById("applyForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let age = document.getElementById("age").value;
+    let reason = document.getElementById("reason").value;
+    let discord = document.getElementById("discord").value;
+
+    let content = `
+🚨 **تقديم جديد لمنظمة الكيان**
+━━━━━━━━━━━━
+👤 الاسم داخل اللعبة: ${name}
+🎂 العمر: ${age(noprefix)
